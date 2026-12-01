@@ -131,6 +131,17 @@ services:
       Hosting__Auth__MetadataAddress: http://iam:8080/iam/.well-known/openid-configuration
       Workflow__AlertPhoneNumbers__0: ${SUPER_ADMIN_PHONE:-}
 
+  delivery:
+    <<: *service
+    build: { context: ., args: { APP: IranTalaShop.Delivery.Api } }
+    image: irantala/delivery:latest
+    container_name: delivery
+    environment:
+      <<: *common-env
+      Hosting__PathBase: /delivery
+      Hosting__Auth__Authority: ${PUBLIC_SCHEME:-http}://${PUBLIC_HOST}/iam
+      Hosting__Auth__MetadataAddress: http://iam:8080/iam/.well-known/openid-configuration
+
   crm:
     <<: *service
     build: { context: ., args: { APP: IranTalaShop.Crm.Api } }
