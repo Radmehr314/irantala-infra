@@ -157,6 +157,18 @@ services:
     volumes:
       - ./data/crm/attachments:/data/attachments
 
+  providers:
+    <<: *service
+    build: { context: ., args: { APP: IranTalaShop.Providers.Api } }
+    image: irantala/providers:latest
+    container_name: providers
+    environment:
+      <<: *common-env
+      Hosting__PathBase: /providers
+      Hosting__Auth__Authority: ${PUBLIC_SCHEME:-http}://${PUBLIC_HOST}/iam
+      Hosting__Auth__MetadataAddress: http://iam:8080/iam/.well-known/openid-configuration
+      Providers__Sep__Enabled: ${SEP_ENABLED:-false}
+
   # Frontends: images are built by each repo's pipeline (irantala-pwa, irantala-landings, irantala-backoffice), never pulled.
   # Runtime settings go in /opt/irantala/frontend/<name>.env, which the pipeline also uses at build time.
   pwa:
